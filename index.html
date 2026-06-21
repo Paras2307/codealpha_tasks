@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aetheria - A clean and elegant digital art and photography gallery showcasing stunning visuals.">
+  <title>Aetheria | Art & Photography Gallery</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-container">
+      <div class="logo">AETHERIA</div>
+      
+      <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search gallery..." aria-label="Search gallery">
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    
+    <section class="gallery-hero">
+      <h1 class="hero-title">Visual Creations</h1>
+      <p class="hero-subtitle">Exploring the boundaries of nature, light, architecture, and abstract imagination.</p>
+    </section>
+
+    <section class="controls-section">
+      <div class="filters-container" id="filtersContainer">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="nature">Nature</button>
+        <button class="filter-btn" data-filter="architecture">Architecture</button>
+        <button class="filter-btn" data-filter="space">Space</button>
+        <button class="filter-btn" data-filter="abstract">Abstract</button>
+      </div>
+    </section>
+
+    <section class="gallery-section">
+      <div class="gallery-grid" id="galleryGrid">
+        
+        <div class="gallery-card" data-category="space" data-title="Celestial Veil" data-artist="Aria Thorne" data-description="A cosmic tapestry of interstellar dust and birthing stars inside a vibrant stellar nursery." data-src="assets/images/space_nebula.png">
+          <div class="card-image-wrapper">
+            <img src="assets/images/space_nebula.png" alt="Celestial Veil" class="card-img" loading="lazy">
+          </div>
+          <div class="card-info">
+            <span class="card-category">Space</span>
+            <h3 class="card-title">Celestial Veil</h3>
+            <p class="card-artist">by Aria Thorne</p>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-category="nature" data-title="Elysian Cascade" data-artist="Julian Mercer" data-description="A long exposure of a hidden waterfall nestled within deep mossy valleys." data-src="assets/images/nature_waterfall.png">
+          <div class="card-image-wrapper">
+            <img src="assets/images/nature_waterfall.png" alt="Elysian Cascade" class="card-img" loading="lazy">
+          </div>
+          <div class="card-info">
+            <span class="card-category">Nature</span>
+            <h3 class="card-title">Elysian Cascade</h3>
+            <p class="card-artist">by Julian Mercer</p>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-category="architecture" data-title="Neo-Monolith" data-artist="Kaelen Vance" data-description="Skyscraper towers with bio-luminescent neon contours piercing the twilight fog." data-src="assets/images/architecture_cyberpunk.png">
+          <div class="card-image-wrapper">
+            <img src="assets/images/architecture_cyberpunk.png" alt="Neo-Monolith" class="card-img" loading="lazy">
+          </div>
+          <div class="card-info">
+            <span class="card-category">Architecture</span>
+            <h3 class="card-title">Neo-Monolith</h3>
+            <p class="card-artist">by Kaelen Vance</p>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-category="nature" data-title="Whispers of the Dunes" data-artist="Julian Mercer" data-description="Wind-sculpted sand ridges capturing the final warm embers of a Saharan sunset." data-src="assets/images/nature_desert.png">
+          <div class="card-image-wrapper">
+            <img src="assets/images/nature_desert.png" alt="Whispers of the Dunes" class="card-img" loading="lazy">
+          </div>
+          <div class="card-info">
+            <span class="card-category">Nature</span>
+            <h3 class="card-title">Whispers of the Dunes</h3>
+            <p class="card-artist">by Julian Mercer</p>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-category="abstract" data-title="Refractions in Glass" data-artist="Elena Rostova" data-description="A render exploring light transmission, chromatic dispersion, and fluid shapes." data-src="assets/images/abstract_3d.png">
+          <div class="card-image-wrapper">
+            <img src="assets/images/abstract_3d.png" alt="Refractions in Glass" class="card-img" loading="lazy">
+          </div>
+          <div class="card-info">
+            <span class="card-category">Abstract</span>
+            <h3 class="card-title">Refractions in Glass</h3>
+            <p class="card-artist">by Elena Rostova</p>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-category="architecture" data-title="The Silent Arch" data-artist="Kaelen Vance" data-description="A striking minimalist concrete archway highlighting raw textures and sharp shadows." data-src="assets/images/architecture_minimalist.png">
+          <div class="card-image-wrapper">
+            <img src="assets/images/architecture_minimalist.png" alt="The Silent Arch" class="card-img" loading="lazy">
+          </div>
+          <div class="card-info">
+            <span class="card-category">Architecture</span>
+            <h3 class="card-title">The Silent Arch</h3>
+            <p class="card-artist">by Kaelen Vance</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="empty-state" id="emptyState" style="display: none;">
+        <h3>No items found</h3>
+        <p>Try searching for a different term or category.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>&copy; 2026 Aetheria Gallery. A clean, beautiful photography space.</p>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" tabindex="-1">
+    <div class="lightbox-overlay" id="lightboxOverlay"></div>
+    
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close Lightbox">&times;</button>
+    <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous Image">&#10094;</button>
+    <button class="lightbox-nav next" id="lightboxNext" aria-label="Next Image">&#10095;</button>
+    
+    <div class="lightbox-content">
+      <img src="" alt="" class="lightbox-img" id="lightboxImg">
+      <div class="lightbox-caption">
+        <span class="lightbox-category" id="lightboxCategory">Category</span>
+        <h2 class="lightbox-title" id="lightboxTitle">Title</h2>
+        <p class="lightbox-desc" id="lightboxDesc">Description</p>
+        <p class="lightbox-author">by <span id="lightboxAuthor">Artist</span></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
